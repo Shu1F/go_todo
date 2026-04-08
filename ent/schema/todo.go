@@ -15,6 +15,7 @@ type Todo struct {
 // Fields of the Todo.
 func (Todo) Fields() []ent.Field {
 	return []ent.Field{
+		field.Int64("id").Unique().Immutable(),
 		field.String("title").NotEmpty(),
 		field.Bool("completed").Default(false),
 		field.Time("created_at").Default(time.Now).Immutable(),
