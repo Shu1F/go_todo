@@ -16,8 +16,6 @@ type todoUsecase interface {
 	DeleteTodo(id int64) error
 }
 
-// TodoHandler は api.ServerInterface を実装する。
-// HTTP リクエストの受け取り → usecase 呼び出し → レスポンス返却 だけを担当する。
 type TodoHandler struct {
 	usecase todoUsecase
 }
@@ -25,8 +23,6 @@ type TodoHandler struct {
 func NewTodoHandler(usecase todoUsecase) *TodoHandler {
 	return &TodoHandler{usecase: usecase}
 }
-
-// --- ここから api.ServerInterface の実装 ---
 
 func (h *TodoHandler) ListTodos(ctx echo.Context) error {
 	todos, err := h.usecase.ListTodos()

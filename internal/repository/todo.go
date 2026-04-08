@@ -68,7 +68,6 @@ func (r *TodoRepository) Delete(id int64) error {
 	return r.client.Todo.DeleteOneID(id).Exec(context.Background())
 }
 
-// ent.Todo → api.Todo の変換
 func toAPITodo(t *ent.Todo) api.Todo {
 	return api.Todo{
 		Id:        t.ID,
